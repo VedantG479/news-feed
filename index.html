@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Byte</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left" id="date">2 April 2026</div>
+    <div class="header-title">THE DAILY BYTE</div>
+    <div class="header-right" id="time">10:45 AM</div>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-item active">Home</div>
+    <div class="nav-item">Following</div>
+    <div class="nav-item">India</div>
+    <div class="nav-item">Technology</div>
+    <div class="nav-item">Sports</div>
+  </nav>
+
+  <main class="container">
+    <section class="home-grid">
+      <div class="main-feed">
+        <h2>Top Stories</h2>
+        <div class="card large">
+          <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" />
+          <h3>Big headline goes here for main story</h3>
+          <p>Source • 2 hours ago</p>
+        </div>
+        <div class="card large">
+          <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" />
+          <h3>Big headline goes here for main story</h3>
+          <p>Source • 2 hours ago</p>
+        </div>
+      </div>
+
+      <div class="side-feed">
+        <h2>Local News</h2>
+        <div class="card small">
+          <h4>Smaller headline here</h4>
+          <p>Source • 1 hour ago</p>
+        </div>
+        <div class="card small">
+          <h4>Another local update headline</h4>
+          <p>Source • 3 hours ago</p>
+        </div>
+        <div class="card small">
+          <h4>Another local update headline</h4>
+          <p>Source • 3 hours ago</p>
+        </div>
+        <div class="card small">
+          <h4>Smaller headline here</h4>
+          <p>Source • 1 hour ago</p>
+        </div>
+        <div class="card small">
+          <h4>Another local update headline</h4>
+          <p>Source • 3 hours ago</p>
+        </div>
+        <div class="card small">
+          <h4>Another local update headline</h4>
+          <p>Source • 3 hours ago</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-section" id="topics">
+      <div class="topics-header">
+        <h2>Your Topics</h2>
+        <button class="edit-btn">Edit Topics</button>
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-card">
+          <h3>India</h3>
+          <p>Latest headlines from India...</p>
+        </div>
+
+        <div class="topic-card">
+          <h3>Technology</h3>
+          <p>Latest tech updates...</p>
+        </div>
+
+        <div class="topic-card">
+          <h3>Sports</h3>
+          <p>Latest sports news...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Topics</h2>
+        <button class="btn close-btn">X</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="chips">
+            <span class="chip active">India</span>
+            <span class="chip">World</span>
+            <span class="chip">Politics</span>
+            <span class="chip">Technology</span>
+            <span class="chip">Sports</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn secondary">Cancel</button>
+        <button class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+</body>
+<script type="module" src="home.js"></script>
+</html>
