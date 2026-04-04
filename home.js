@@ -1,11 +1,18 @@
-import { cancelSavedTopics, saveTopics, toggleTopic, topics, topicsSelected } from "./data/topics.js";
+import { getNews } from "./data/news.js";
+import { cancelSavedTopics, saveTopics, toggleTopic, topics} from "./data/topics.js";
 import { renderHeader, renderHomePage } from "./render/renderHome.js";
 import { renderModal } from "./render/renderModal.js";
 
 let currTopicSelected = "homeId"
+loadNews()
 
-renderHeader()
-renderHomePage(currTopicSelected)
+async function loadNews() {
+    await getNews("world")
+    for(let i = 0; i < topics.length; i++)  await getNews(topics[i].topic)
+
+    renderHeader()
+    renderHomePage(currTopicSelected)
+}
 
 document.addEventListener('click', (e) => {
     if(e.target.closest('.nav-item')){
@@ -13,10 +20,6 @@ document.addEventListener('click', (e) => {
         currTopicSelected = navItem.dataset.topicId
         renderHomePage(currTopicSelected)
         if(currTopicSelected == "followingId")  scrollToTopics()
-    }
-    else if(e.target.closest('.card')){
-        const cardItem = e.target.closest('.card')
-        console.log(cardItem)
     }
     else if(e.target.closest('.edit-btn'))  renderModal(true)
     else if(e.target.closest('.btn')){
@@ -34,6 +37,11 @@ document.addEventListener('click', (e) => {
         toggleTopic(id)
     }    
 })
+
+window.addEventListener('scroll', () => {
+    if(window.scrollY === 0 && currTopicSelected == "followingId")    renderHomePage("homeId")
+});
+
 
 function scrollToTopics(){
     const topicsSection = document.querySelector('.topics-section')

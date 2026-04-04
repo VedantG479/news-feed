@@ -1,4 +1,5 @@
 import { topics } from "../data/topics.js"
+import { renderFeed, renderTopicNews, renderTopicsSectionFeed } from "./renderNews.js"
 let timeIntervalId
 
 export function renderHomePage(navId){
@@ -21,13 +22,11 @@ function renderNavBar(navId){
     navBar.innerHTML = navHTML
 }
 
-function renderFeed(){
-    //render main news
-}
-
 function renderTopicFeed(){
     const topicsSection= document.querySelector('.topics-section')
     topicsSection.innerHTML = ''
+
+    renderTopicNews()
 }
 
 function renderAllTopics(){
@@ -47,7 +46,7 @@ function renderAllTopics(){
     topicsSectionHTML += `</div>`
     topicsSection.innerHTML = topicsSectionHTML
 
-    //render news topic 
+    renderTopicsSectionFeed()
 }
 
 export function renderHeader(){
